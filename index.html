@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zilzal — a quiet journal about horses, their stories, origins and the bonds they leave behind.">
+  <title>ZILZAL — Stories of Horses</title>
+
+  <style>
+    :root {
+      --paper: #f3ecdf;
+      --cream: #e9ddc9;
+      --sand: #d5bd9c;
+      --brown: #49372b;
+      --muted: #806d5a;
+      --gold: #a58a60;
+      --line: rgba(73, 55, 43, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--brown);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topline {
+      height: 5px;
+      background: var(--brown);
+    }
+
+    header {
+      min-height: 94px;
+      padding: 20px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 30px;
+      letter-spacing: 7px;
+      font-weight: normal;
+    }
+
+    .logo small {
+      display: block;
+      margin-top: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--brown);
+    }
+
+    .language {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 9px 13px;
+      color: var(--brown);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background:
+        radial-gradient(ellipse at 70% 45%, rgba(190, 153, 105, .35), transparent 55%),
+        linear-gradient(115deg, #e8dbc6, #c9ad87);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 110px 8% 90px 13%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #80684e;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(55px, 7vw, 94px);
+      font-weight: normal;
+      letter-spacing: 9px;
+      line-height: 1.05;
+    }
+
+    .hero-copy h2 {
+      max-width: 470px;
+      margin-top: 28px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: normal;
+      line-height: 1.5;
+    }
+
+    .hero-copy p {
+      max-width: 390px;
+      margin-top: 22px;
+      color: #665342;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-note {
+      margin-top: 42px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #80684e;
+    }
+
+    .hero-art {
+      min-height: 610px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(201,173,135,.4), transparent 35%),
+        radial-gradient(ellipse at 55% 45%, #b18d65, #8b6d4e 65%, #6b523e);
+    }
+
+    .hero-art::before {
+      content: "زلزال";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      color: rgba(244, 230, 207, .22);
+      font-size: clamp(100px, 18vw, 230px);
+      white-space: nowrap;
+      direction: rtl;
+    }
+
+    .image-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 76%;
+      height: 78%;
+      border: 1px solid rgba(245, 231, 208, .55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+      color: rgba(255, 244, 226, .85);
+      font-size: 14px;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    .section {
+      padding: 100px 9%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading span {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin-top: 15px;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: normal;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 19px;
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .stories {
+      background: #e9dfd0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .story-card {
+      border-top: 1px solid var(--gold);
+      padding-top: 25px;
+    }
+
+    .story-number {
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .story-card h3 {
+      margin-top: 20px;
+      font-size: 25px;
+      font-weight: normal;
+      line-height: 1.4;
+    }
+
+    .story-card p {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .story-card .coming {
+      display: inline-block;
+      margin-top: 22px;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .quiet {
+      text-align: center;
+      padding: 110px 9%;
+    }
+
+    .quiet blockquote {
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: clamp(25px, 3.5vw, 39px);
+      line-height: 1.6;
+      font-style: italic;
+      color: #6d5743;
+    }
+
+    .quiet p {
+      margin-top: 25px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 35px 6%;
+      background: #49372b;
+      color: #e9ddc9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer .footer-logo {
+      letter-spacing: 5px;
+      font-size: 20px;
+    }
+
+    footer p {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #c5b39b;
+    }
+
+    @media (max-width: 850px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 85px 9%;
+      }
+
+      .hero-art {
+        min-height: 400px;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 25px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .hero-copy {
+        padding: 70px 8%;
+      }
+
+      .section {
+        padding: 75px 8%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topline"></div>
+
+  <header>
+    <a class="logo" href="#">ZILZAL
+      <small>زلزال</small>
+    </a>
+
+    <nav>
+      <a href="#about" data-en="About" data-ru="О проекте">About</a>
+      <a href="#stories" data-en="Stories" data-ru="Истории">Stories</a>
+      <a href="#origins" data-en="Origins" data-ru="Истоки">Origins</a>
+      <a href="#quiet" data-en="Quiet moments" data-ru="Тихие моменты">Quiet moments</a>
+    </nav>
+
+    <button class="language" id="languageButton">РУССКИЙ</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow" data-en="A journal about horses" data-ru="Журнал о лошадях">
+          A journal about horses
+        </div>
+
+        <h1>ZILZAL</h1>
+
+        <h2 data-en="Stories of horses, their lives and the bonds that remain."
+            data-ru="Истории лошадей, их жизни и связи, которые остаются с нами.">
+          Stories of horses, their lives and the bonds that remain.
+        </h2>
+
+        <p data-en="A quiet place for remarkable stories, forgotten histories and the simple beauty of being close to horses."
+           data-ru="Тихое место для удивительных историй, забытых страниц истории и простой красоты общения с лошадьми.">
+          A quiet place for remarkable stories, forgotten histories and the simple beauty of being close to horses.
+        </p>
+
+        <div class="hero-note" data-en="Stories worth remembering" data-ru="Истории, которые хочется помнить">
+          Stories worth remembering
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="image-placeholder"
+             data-en="The portrait of a horse will live here"
+             data-ru="Здесь появится портрет лошади">
+          The portrait of a horse will live here
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <span data-en="A little about this place" data-ru="Немного об этом месте">
+          A little about this place
+        </span>
+        <h2 data-en="A place to pause" data-ru="Место, где можно остановиться">
+          A place to pause
+        </h2>
+      </div>
+
+      <p class="intro"
+         data-en="Zilzal is an independent journal about horses. Here, we collect true stories, explore their origins and remember the horses whose lives touched people. Not every story needs to be grand. Sometimes the quietest ones stay with us the longest."
+         data-ru="Zilzal — независимый журнал о лошадях. Здесь мы собираем подлинные истории, изучаем их происхождение и вспоминаем лошадей, чьи жизни оставили след в сердцах людей. Не каждая история должна быть громкой. Иногда именно самые тихие остаются с нами дольше всего.">
+        Zilzal is an independent journal about horses. Here, we collect true stories, explore their origins and remember the horses whose lives touched people. Not every story needs to be grand. Sometimes the quietest ones stay with us the longest.
+      </p>
+    </section>
+
+    <section class="section stories" id="stories">
+      <div class="section-heading">
+        <span data-en="Explore the journal" data-ru="О чём этот журнал">
+          Explore the journal
+        </span>
+        <h2 data-en="Stories & discoveries" data-ru="Истории и открытия">
+          Stories & discoveries
+        </h2>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="story-number">01</div>
+          <h3 data-en="Remarkable Stories" data-ru="Необыкновенные истории">
+            Remarkable Stories
+          </h3>
+          <p data-en="True accounts of courage, loyalty, journeys and unexpected friendships."
+             data-ru="Подлинные истории о смелости, преданности, путешествиях и неожиданных встречах.">
+            True accounts of courage, loyalty, journeys and unexpected friendships.
+          </p>
+          <span class="coming" data-en="Coming soon" data-ru="Скоро">
+            Coming soon
+          </span>
+        </article>
+
+        <article class="story-card" id="origins">
+          <div class="story-number">02</div>
+          <h3 data-en="Bloodlines & Origins" data-ru="Линии и происхождение">
+            Bloodlines & Origins
+          </h3>
+          <p data-en="The history of breeds, bloodlines, pedigrees and the paths horses travelled through time."
+             data-ru="История пород, родословных линий и путь, который лошади прошли сквозь века.">
+            The history of breeds, bloodlines, pedigrees and the paths horses travelled through time.
+          </p>
+          <span class="coming" data-en="Coming soon" data-ru="Скоро">
+            Coming soon
+          </span>
+        </article>
+
+        <article class="story-card">
+          <div class="story-number">03</div>
+          <h3 data-en="Beyond the Breed" data-ru="За пределами породы">
+            Beyond the Breed
+          </h3>
+          <p data-en="Remarkable horses from every breed, remembered for what they did and who they were."
+             data-ru="Удивительные лошади любых пород, которых мы помним за их поступки и характер.">
+            Remarkable horses from every breed, remembered for what they did and who they were.
+          </p>
+          <span class="coming" data-en="Coming soon" data-ru="Скоро">
+            Coming soon
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiet" id="quiet">
+      <blockquote
+        data-en="Some stories do not ask to be admired. They simply ask not to be forgotten."
+        data-ru="Некоторые истории не требуют восхищения. Они лишь просят, чтобы их не забывали.">
+        Some stories do not ask to be admired. They simply ask not to be forgotten.
+      </blockquote>
+      <p>ZILZAL · زلزال</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">ZILZAL</div>
+    <p data-en="An independent journal about horses" data-ru="Независимый журнал о лошадях">
+      An independent journal about horses
+    </p>
+    <p>© 2026 ZILZAL</p>
+  </footer>
+
+  <script>
+    let currentLanguage = "en";
+
+    const languageButton = document.getElementById("languageButton");
+
+    languageButton.addEventListener("click", () => {
+      currentLanguage = currentLanguage === "en" ? "ru" : "en";
+
+      document.documentElement.lang = currentLanguage;
+
+      document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent = element.dataset[currentLanguage];
+      });
+
+      languageButton.textContent =
+        currentLanguage === "en" ? "РУССКИЙ" : "ENGLISH";
+    });
+  </script>
+</body>
+</html>
